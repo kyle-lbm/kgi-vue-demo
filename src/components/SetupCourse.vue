@@ -11,25 +11,27 @@
 </template>
 
 <script setup>
-import { ref, defineProps } from 'vue';
+import { ref, defineProps, defineEmits } from 'vue';
 import { useDetail } from './Detail'
+const emit = defineEmits(['toggle-current'])
 const props = defineProps({
-    id: { type: String, required: true }, name: { type: String, required: true },
-    duration: {
-        type: String, required: true,
-        validator: function (v) {
-            return parseInt(v) > 7
-        }
-    },
-    current: { type: String, required: false, default: "false" }
-})
+        id: { type: String, required: true }, name: { type: String, required: true },
+        duration: {
+            type: Number, required: true,
+            validator: function (v) {
+                return v >= 7
+            }
+        },
+        current: { type: Boolean, required: false, default: false }
+    })
 
 
 const { detailsVisiable, toggleCourseDetail } = useDetail()
 const isCurrent = ref(props.current)
 function toggleCurrent() {
     console.log("current value:", props.current)
-    isCurrent.value = !isCurrent.value
+    //isCurrent.value = !isCurrent.value
+    emit('toggle-current',props.id)
 }
 
 

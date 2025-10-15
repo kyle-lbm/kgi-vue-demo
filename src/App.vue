@@ -12,7 +12,8 @@
             :duration="course.duration" :current="course.current"
             @toggle-current="toggleCurrentStatus"></composition-course>
         <h2>setup course</h2>
-        <setup-course id="kgi-2025" name="spring boot & vue" duration="140" current="false"></setup-course>
+        <setup-course v-for="course in courses" :key="course.id" :id="course.id" :name="course.name"
+            :duration="course.duration" :current="course.current" @toggle-current="toggleCurrentStatus"></setup-course>
     </div>
 </template>
 
