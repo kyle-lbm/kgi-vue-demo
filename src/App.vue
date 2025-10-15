@@ -51,7 +51,7 @@ export default {
     list-style: none;
 }
 
-#app li {
+li,form {
     box-shadow: 0 4px 8px rgba(0, 0, 128, 0.26);
     margin: 1rem auto;
     border-radius: center;
