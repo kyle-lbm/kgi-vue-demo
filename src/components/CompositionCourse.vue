@@ -14,7 +14,16 @@
 import { ref } from 'vue';
 
 export default {
-    props: ["id", "name", "duration","current"],
+    props: {
+        id: { type: String, required: true }, name: { type: String, required: true },
+        duration: {
+            type: String, required: true,
+            validator: function (v) {
+                return parseInt(v) > 7
+            }
+        },
+        current: { type: String, required: false, default: "false" }
+    },
     setup(props) {
         const detailsVisiable = ref(true)
         const isCurrent = ref(props.current)
@@ -22,14 +31,14 @@ export default {
             detailsVisiable.value = !detailsVisiable.value
         }
         function toggleCurrent() {
-            console.log("current value:",props.current)
-            isCurrent.value = ! isCurrent.value
+            console.log("current value:", props.current)
+            isCurrent.value = !isCurrent.value
         }
         return {
             detailsVisiable: detailsVisiable,
             toggleCourseDetail: toggleCourseDetail,
-            toggleCurrent:toggleCurrent,
-            isCurrent:isCurrent
+            toggleCurrent: toggleCurrent,
+            isCurrent: isCurrent
         }
     }
 }

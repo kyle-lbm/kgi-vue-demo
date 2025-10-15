@@ -12,7 +12,16 @@
 
 <script setup>
 import { ref, defineProps } from 'vue';
-const props = defineProps(["id", "name", "duration","current"])
+const props = defineProps({
+    id: { type: String, required: true }, name: { type: String, required: true },
+    duration: {
+        type: String, required: true,
+        validator: function (v) {
+            return parseInt(v) > 7
+        }
+    },
+    current: { type: String, required: false, default: "false" }
+})
 
 const detailsVisiable = ref(true)
 const isCurrent = ref(props.current)
@@ -21,7 +30,7 @@ function toggleCourseDetail() {
 }
 function toggleCurrent() {
     console.log("current value:", props.current)
-    isCurrent.value = ! isCurrent.value
+    isCurrent.value = !isCurrent.value
 }
 
 

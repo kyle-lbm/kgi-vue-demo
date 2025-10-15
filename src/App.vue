@@ -4,7 +4,7 @@
         <h2>courses</h2>
         <ul>
             <CourseIntro
-            id="poop" name="python OOP" duration="35" current="true"></CourseIntro>
+            id="poop" name="python OOP" duration="50" current="true"></CourseIntro>
             
             <course-intro
             id="bdpy" name="python and big data" duration="35" current="false"></course-intro>
