@@ -1,6 +1,7 @@
 <template>
     <div>
         <h1>my first cli program</h1>
+        <NewCourse></NewCourse>
         <h2>courses</h2>
         <ul>
             <CourseIntro v-for="course in courses" :key="course.id" :id="course.id" :name="course.name"
@@ -20,10 +21,11 @@
 <script>
 import CompositionCourse from './components/CompositionCourse.vue';
 import CourseIntro from './components/CourseIntro.vue';
+import NewCourse from './components/NewCourse.vue';
 import SetupCourse from './components/SetupCourse.vue';
 
 export default {
-    components: { CourseIntro, CompositionCourse, SetupCourse },
+    components: { CourseIntro, CompositionCourse, SetupCourse, NewCourse },
     data() {
         return {
             courses: [{ id: 'poop', name: 'python oop', duration: 35, current: true },
