@@ -15,22 +15,25 @@ import { ref } from 'vue';
 import { useDetail } from './Detail';
 
 export default {
+    emits: ['toggle-current'],
     props: {
         id: { type: String, required: true }, name: { type: String, required: true },
         duration: {
-            type: String, required: true,
+            type: Number, required: true,
             validator: function (v) {
-                return parseInt(v) > 7
+                return v >= 7
             }
         },
-        current: { type: String, required: false, default: "false" }
+        current: { type: Boolean, required: false, default: false }
     },
-    setup(props) {
-        const {detailsVisiable, toggleCourseDetail} = useDetail()
+    setup(props, { emit }) {
+        const { detailsVisiable, toggleCourseDetail } = useDetail()
         const isCurrent = ref(props.current)
         function toggleCurrent() {
             console.log("current value:", props.current)
-            isCurrent.value = !isCurrent.value
+            //isCurrent.value = !isCurrent.value
+            console.log("emit object is:", emit)
+            emit('toggle-current', props.id)
         }
         return {
             detailsVisiable: detailsVisiable,

@@ -4,12 +4,13 @@
         <h2>courses</h2>
         <ul>
             <CourseIntro v-for="course in courses" :key="course.id" :id="course.id" :name="course.name"
-                :duration="course.duration" :current="course.current"
-                @toggle-current="toggleCurrentStatus" >
+                :duration="course.duration" :current="course.current" @toggle-current="toggleCurrentStatus">
             </CourseIntro>
         </ul>
         <h2>composition course</h2>
-        <composition-course id="vue" name="vue front end and pinia" duration="70" current="true"></composition-course>
+        <composition-course v-for="course in courses" :key="course.id" :id="course.id" :name="course.name"
+            :duration="course.duration" :current="course.current"
+            @toggle-current="toggleCurrentStatus"></composition-course>
         <h2>setup course</h2>
         <setup-course id="kgi-2025" name="spring boot & vue" duration="140" current="false"></setup-course>
     </div>
