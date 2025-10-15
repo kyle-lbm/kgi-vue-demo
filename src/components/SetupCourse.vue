@@ -1,5 +1,6 @@
 <template>
     <div>
+        <CourseHeader></CourseHeader>
         <h3>composition setup的course:{{ id }}-目前是否開課-{{ current }}-{{ isCurrent }}</h3>
         <button @click="toggleCourseDetail">show detail</button>
         <button @click="toggleCurrent">show current</button>
@@ -13,6 +14,7 @@
 <script setup>
 import { ref, defineProps, defineEmits } from 'vue';
 import { useDetail } from './Detail'
+import CourseHeader from './CourseHeader.vue';
 const emit = defineEmits({
     'toggle-current': function (id) {
         if (id) {

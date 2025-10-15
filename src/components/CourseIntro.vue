@@ -1,5 +1,6 @@
 <template>
     <div>
+        <CourseHeader></CourseHeader>
         <h2>{{ id }}-目前是否開課-{{ current }}-{{ isCurrent }}</h2>
         <button @click="toggleCourseDetail">show detail</button>
         <button @click="toggleCurrent">試著變更current</button>
@@ -11,15 +12,20 @@
 </template>
 
 <script>
+import CourseHeader from './CourseHeader.vue';
+
 export default {
-    emits: {'toggle-current':function(id) {
-        if (id) {
-            return true 
-        } else {
-            console.error("id is missing")
-            return false
+    components: { CourseHeader },
+    emits: {
+        'toggle-current': function (id) {
+            if (id) {
+                return true
+            } else {
+                console.error("id is missing")
+                return false
+            }
         }
-    }},
+    },
     props: {
         id: { type: String, required: true }, name: { type: String, required: true },
         duration: {

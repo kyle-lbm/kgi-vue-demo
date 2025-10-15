@@ -1,5 +1,6 @@
 <template>
     <div>
+        <CourseHeader></CourseHeader>
         <h2>Composition Course:{{ id }}-目前是否開課-{{ current }}-{{ isCurrent }}</h2>
         <button @click="toggleCourseDetail">show detail</button>
         <button @click="toggleCurrent">show current</button>
@@ -13,8 +14,10 @@
 <script>
 import { ref } from 'vue';
 import { useDetail } from './Detail';
+import CourseHeader from './CourseHeader.vue';
 
 export default {
+    components:{CourseHeader},
     emits: {
         'toggle-current': function (id) {
             if (id) {
