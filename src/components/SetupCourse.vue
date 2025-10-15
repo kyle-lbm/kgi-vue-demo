@@ -13,26 +13,30 @@
 <script setup>
 import { ref, defineProps } from 'vue';
 import { useDetail } from './Detail'
+import { useEmitter } from './useEmitter';
 const props = defineProps({
     id: { type: String, required: true }, name: { type: String, required: true },
     duration: {
-        type: String, required: true,
+        type: Number, required: true,
         validator: function (v) {
-            return parseInt(v) > 7
+            return v >= 7
         }
     },
-    current: { type: String, required: false, default: "false" }
+    current: { type: Boolean, required: false, default: false }
 })
 
 
 const { detailsVisiable, toggleCourseDetail } = useDetail()
 const isCurrent = ref(props.current)
+const emitter = useEmitter()
+console.log("emitter=", emitter)
 function toggleCurrent() {
     console.log("current value:", props.current)
-    isCurrent.value = !isCurrent.value
+    //isCurrent.value = !isCurrent.value
+    emitter.emit('toggle-current',props.id)
 }
 
-
+console.log("setup完要客制化的部份在這")
 </script>
 
 <style lang="scss" scoped></style>

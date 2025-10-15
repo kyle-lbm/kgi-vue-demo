@@ -1,8 +1,8 @@
 import { createApp } from 'vue'
 import App from './App.vue'
-import mitt from 'mitt'
+import { useEmitter } from './components/useEmitter'
 
-const emitter = mitt()
+const emitter = useEmitter()
 const app = createApp(App)
 app.config.globalProperties.emitter = emitter
 app.mount('#app')

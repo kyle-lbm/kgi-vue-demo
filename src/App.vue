@@ -7,9 +7,11 @@
                 :duration="course.duration" :current="course.current"></CourseIntro>
         </ul>
         <h2>composition course</h2>
-        <composition-course id="vue" name="vue front end and pinia" duration="70" current="true"></composition-course>
+        <composition-course v-for="course in courses" :key="course.id" :id="course.id" :name="course.name"
+            :duration="course.duration" :current="course.current"></composition-course>
         <h2>setup course</h2>
-        <setup-course id="kgi-2025" name="spring boot & vue" duration="140" current="false"></setup-course>
+        <setup-course v-for="course in courses" :key="course.id" :id="course.id" :name="course.name"
+            :duration="course.duration" :current="course.current"></setup-course>
     </div>
 </template>
 
@@ -19,10 +21,23 @@ import CourseIntro from './components/CourseIntro.vue';
 import SetupCourse from './components/SetupCourse.vue';
 
 export default {
+    beforeCreate() {
+        console.log("App.vue似乎尚未初始化")
+        console.log("reactive array can be accessed:", this.courses)
+    },
     created() {
         console.log("App.vue初始化了")
         console.log("reactive array:", this.courses)
-        this.emitter.on("toggle-current", idx => {
+
+    },
+    beforeMount() {
+        console.log("元件即將被掛載")
+        console.log("reactive array:", this.courses)
+    },
+    mounted() {
+        console.log("元件已被掛載")
+        console.log("reactive array:", this.courses)
+                this.emitter.on("toggle-current", idx => {
             console.log(`${idx} will change status`)
             const course = this.courses.find(course => course.id === idx)
             course.current = !course.current
