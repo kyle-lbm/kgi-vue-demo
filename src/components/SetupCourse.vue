@@ -37,6 +37,9 @@ function toggleCurrent() {
 }
 
 console.log("setup完要客制化的部份在這")
+emitter.on('alarm',()=>{
+    console.log(`[${props.id}]alarm triggered`)
+})
 </script>
 
 <style lang="scss" scoped></style>
