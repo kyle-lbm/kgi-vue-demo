@@ -20,6 +20,7 @@ export default {
     methods: {
         toggleCourseDetail() {
             this.detailsVisiable = !this.detailsVisiable
+            //console.log("print props id:",this.id)
         }
     }
 }

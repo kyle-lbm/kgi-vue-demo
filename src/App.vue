@@ -9,14 +9,28 @@
             <course-intro
             id="bdpy" name="python and big data" duration="35"></course-intro>
         </ul>
+        <h2>composition course</h2>
+        <composition-course
+        id="vue"
+        name="vue front end and pinia"
+        duration="70"
+        ></composition-course>
+        <h2>setup course</h2>
+        <setup-course
+        id="kgi-2025"
+        name="spring boot & vue"
+        duration="140"
+        ></setup-course>
     </div>
 </template>
 
 <script>
+import CompositionCourse from './components/CompositionCourse.vue';
 import CourseIntro from './components/CourseIntro.vue';
+import SetupCourse from './components/SetupCourse.vue';
 
 export default {
-    components: { CourseIntro },
+    components: { CourseIntro,CompositionCourse,SetupCourse },
     data() {
         return {
             courses: [{ id: 'poop', name: 'python oop', duration: 35 }]
