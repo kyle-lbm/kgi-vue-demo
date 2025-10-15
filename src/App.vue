@@ -3,30 +3,13 @@
         <h1>my first cli program</h1>
         <h2>courses</h2>
         <ul>
-            <CourseIntro
-            id="poop" name="python OOP" 
-            :duration=50 
-            :current=true></CourseIntro>
-            
-            <course-intro
-            id="bdpy" name="python and big data" 
-            :duration=35 
-            :current=false></course-intro>
+            <CourseIntro v-for="course in courses" :key="course.id" :id="course.id" :name="course.name"
+                :duration="course.duration" :current="course.current"></CourseIntro>
         </ul>
         <h2>composition course</h2>
-        <composition-course
-        id="vue"
-        name="vue front end and pinia"
-        duration="70"
-        current="true"
-        ></composition-course>
+        <composition-course id="vue" name="vue front end and pinia" duration="70" current="true"></composition-course>
         <h2>setup course</h2>
-        <setup-course
-        id="kgi-2025"
-        name="spring boot & vue"
-        duration="140"
-        current="false"
-        ></setup-course>
+        <setup-course id="kgi-2025" name="spring boot & vue" duration="140" current="false"></setup-course>
     </div>
 </template>
 
@@ -36,10 +19,12 @@ import CourseIntro from './components/CourseIntro.vue';
 import SetupCourse from './components/SetupCourse.vue';
 
 export default {
-    components: { CourseIntro,CompositionCourse,SetupCourse },
+    components: { CourseIntro, CompositionCourse, SetupCourse },
     data() {
         return {
-            courses: [{ id: 'poop', name: 'python oop', duration: 35 }]
+            courses: [{ id: 'poop', name: 'python oop', duration: 35, current: true },
+            { id: 'bdpy', name: 'python and big data', duration: 35, current: false }
+            ]
         }
     },
     methods: {}
@@ -59,9 +44,10 @@ export default {
     margin: 1rem auto;
     border-radius: center;
     text-align: center;
-    width:50%;
+    width: 50%;
     max-width: 40rem;
 }
+
 #app button {
     font: inherit;
     cursor: pointer;
