@@ -15,7 +15,16 @@ import { ref } from 'vue';
 import { useDetail } from './Detail';
 
 export default {
-    emits: ['toggle-current'],
+    emits: {
+        'toggle-current': function (id) {
+            if (id) {
+                return true
+            } else {
+                console.error("id is missing")
+                return false
+            }
+        }
+    },
     props: {
         id: { type: String, required: true }, name: { type: String, required: true },
         duration: {
