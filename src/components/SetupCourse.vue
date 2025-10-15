@@ -12,6 +12,7 @@
 
 <script setup>
 import { ref, defineProps } from 'vue';
+import { useDetail } from './Detail'
 const props = defineProps({
     id: { type: String, required: true }, name: { type: String, required: true },
     duration: {
@@ -23,11 +24,9 @@ const props = defineProps({
     current: { type: String, required: false, default: "false" }
 })
 
-const detailsVisiable = ref(true)
+
+const { detailsVisiable, toggleCourseDetail } = useDetail()
 const isCurrent = ref(props.current)
-function toggleCourseDetail() {
-    detailsVisiable.value = !detailsVisiable.value
-}
 function toggleCurrent() {
     console.log("current value:", props.current)
     isCurrent.value = !isCurrent.value

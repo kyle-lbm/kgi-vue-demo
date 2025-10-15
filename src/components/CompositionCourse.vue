@@ -12,6 +12,7 @@
 
 <script>
 import { ref } from 'vue';
+import { useDetail } from './Detail';
 
 export default {
     props: {
@@ -25,11 +26,8 @@ export default {
         current: { type: String, required: false, default: "false" }
     },
     setup(props) {
-        const detailsVisiable = ref(true)
+        const {detailsVisiable, toggleCourseDetail} = useDetail()
         const isCurrent = ref(props.current)
-        function toggleCourseDetail() {
-            detailsVisiable.value = !detailsVisiable.value
-        }
         function toggleCurrent() {
             console.log("current value:", props.current)
             isCurrent.value = !isCurrent.value
