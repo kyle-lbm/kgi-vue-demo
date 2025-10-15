@@ -4,22 +4,24 @@
         <h2>courses</h2>
         <ul>
             <CourseIntro
-            id="poop" name="python OOP" duration="35"></CourseIntro>
+            id="poop" name="python OOP" duration="35" current="true"></CourseIntro>
             
             <course-intro
-            id="bdpy" name="python and big data" duration="35"></course-intro>
+            id="bdpy" name="python and big data" duration="35" current="false"></course-intro>
         </ul>
         <h2>composition course</h2>
         <composition-course
         id="vue"
         name="vue front end and pinia"
         duration="70"
+        current="true"
         ></composition-course>
         <h2>setup course</h2>
         <setup-course
         id="kgi-2025"
         name="spring boot & vue"
         duration="140"
+        current="false"
         ></setup-course>
     </div>
 </template>
