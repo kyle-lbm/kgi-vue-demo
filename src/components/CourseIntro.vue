@@ -12,7 +12,14 @@
 
 <script>
 export default {
-    emits: ['toggle-current'],
+    emits: {'toggle-current':function(id) {
+        if (id) {
+            return true 
+        } else {
+            console.error("id is missing")
+            return false
+        }
+    }},
     props: {
         id: { type: String, required: true }, name: { type: String, required: true },
         duration: {
@@ -38,6 +45,7 @@ export default {
             console.log("current value:", this.current)
             //this.isCurrent = !this.isCurrent
             this.$emit('toggle-current', this.id)
+            // this.$emit('toggle-current')
         }
     }
 }
