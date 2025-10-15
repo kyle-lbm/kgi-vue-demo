@@ -36,7 +36,8 @@ export default {
         },
         toggleCurrent() {
             console.log("current value:", this.current)
-            this.isCurrent = !this.isCurrent
+            //this.isCurrent = !this.isCurrent
+            this.$emit('toggle-current',this.id)
         }
     }
 }

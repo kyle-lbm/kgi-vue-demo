@@ -4,7 +4,8 @@
         <h2>courses</h2>
         <ul>
             <CourseIntro v-for="course in courses" :key="course.id" :id="course.id" :name="course.name"
-                :duration="course.duration" :current="course.current"></CourseIntro>
+                :duration="course.duration" :current="course.current" @toggle-current="toggleCurrentStatus">
+            </CourseIntro>
         </ul>
         <h2>composition course</h2>
         <composition-course id="vue" name="vue front end and pinia" duration="70" current="true"></composition-course>
@@ -27,7 +28,13 @@ export default {
             ]
         }
     },
-    methods: {}
+    methods: {
+        toggleCurrentStatus(id) {
+            const course = this.courses.find(course => course.id === id)
+            course.current = !course.current
+            console.log(`now, ${id} has chaned status to:${course.current}`)
+        }
+    }
 
 }
 </script>
