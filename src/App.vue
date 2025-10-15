@@ -19,6 +19,15 @@ import CourseIntro from './components/CourseIntro.vue';
 import SetupCourse from './components/SetupCourse.vue';
 
 export default {
+    created() {
+        console.log("App.vue初始化了")
+        console.log("reactive array:", this.courses)
+        this.emitter.on("toggle-current", idx => {
+            console.log(`${idx} will change status`)
+            const course = this.courses.find(course => course.id === idx)
+            course.current = !course.current
+        })
+    },
     components: { CourseIntro, CompositionCourse, SetupCourse },
     data() {
         return {
