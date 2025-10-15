@@ -3,9 +3,11 @@
         <h1>my first cli program</h1>
         <h2>courses</h2>
         <ul>
-            <CourseIntro></CourseIntro>
-            <hr />
-            <course-intro></course-intro>
+            <CourseIntro
+            id="poop" name="python OOP" duration="35"></CourseIntro>
+            
+            <course-intro
+            id="bdpy" name="python and big data" duration="35"></course-intro>
         </ul>
     </div>
 </template>
