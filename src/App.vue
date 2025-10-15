@@ -4,7 +4,8 @@
         <h2>courses</h2>
         <ul>
             <CourseIntro v-for="course in courses" :key="course.id" :id="course.id" :name="course.name"
-                :duration="course.duration" :current="course.current" @toggle-current="toggleCurrentStatus">
+                :duration="course.duration" :current="course.current"
+                @toggle-current="toggleCurrentStatus" >
             </CourseIntro>
         </ul>
         <h2>composition course</h2>

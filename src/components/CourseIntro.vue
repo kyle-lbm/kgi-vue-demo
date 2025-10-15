@@ -12,7 +12,7 @@
 
 <script>
 export default {
-    // props: ["id", "name", "duration","current"],
+    emits: ['toggle-current'],
     props: {
         id: { type: String, required: true }, name: { type: String, required: true },
         duration: {
@@ -37,7 +37,7 @@ export default {
         toggleCurrent() {
             console.log("current value:", this.current)
             //this.isCurrent = !this.isCurrent
-            this.$emit('toggle-current',this.id)
+            this.$emit('toggle-current', this.id)
         }
     }
 }
